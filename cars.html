@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nos Voitures — L&A Location</title>
+  <meta name="description" content="Découvrez notre flotte de voitures de luxe à louer : Porsche, Ferrari, Mercedes, Range Rover et plus." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>" />
+</head>
+<body>
+
+<!-- ── Page Loader ── -->
+<div id="page-loader">
+  <div class="loader-logo">L<span>&</span>A Location</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ── Navigation ── -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">L&A</div>
+    <span>L<span>&</span>A</span> Location
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="cars.html" class="active">Voitures</a></li>
+    <li><a href="reservation.html">Réservation</a></li>
+    
+    <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-mobile">
+  <a href="index.html">Accueil</a>
+  <a href="cars.html">Voitures</a>
+  <a href="reservation.html">Réservation</a>
+  
+</div>
+
+<!-- ── Page Hero ── -->
+<div class="page-hero">
+  <div class="section-label">Notre Flotte</div>
+  <h1 class="section-title">Voitures de <em style="color:var(--gold);font-style:italic">Luxe</em></h1>
+  <p class="section-sub">Choisissez parmi notre sélection exclusive de véhicules premium, entretenus avec le plus grand soin.</p>
+</div>
+
+<!-- ── Main Content ── -->
+<section class="section cars-section" style="padding-top:3rem">
+
+  <!-- Filters Bar -->
+  <div class="filters-bar">
+    <span class="filter-label">🔍 Filtrer :</span>
+
+    <input type="text" id="filter-search" class="filter-search" placeholder="Rechercher une voiture...">
+
+    <select id="filter-brand" class="filter-select">
+      <option value="">Toutes les marques</option>
+    </select>
+
+    <select id="filter-fuel" class="filter-select">
+      <option value="">Tout carburant</option>
+      <option value="Essence">Essence</option>
+      <option value="Diesel">Diesel</option>
+      <option value="Hybride">Hybride</option>
+      <option value="Électrique">Électrique</option>
+    </select>
+
+    <select id="filter-price" class="filter-select">
+      <option value="">Prix par défaut</option>
+      <option value="asc">Prix croissant</option>
+      <option value="desc">Prix décroissant</option>
+    </select>
+
+    <button class="filter-btn active" data-filter="all">Tous</button>
+    <button class="filter-btn" data-filter="available">Disponibles</button>
+    <button class="filter-btn" data-filter="rented">Louées</button>
+  </div>
+
+  <!-- Cars Grid -->
+  <div class="cars-grid" id="cars-grid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:.5rem">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:.85rem">L&A</div>
+        <span>L<span>&</span>A</span> Location
+      </div>
+      <p>Votre partenaire de confiance pour la location de voitures de luxe en Algérie.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">🐦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="cars.html">Nos Voitures</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Marques</h4>
+      <ul>
+        <li><a href="#">Porsche</a></li>
+        <li><a href="#">Ferrari</a></li>
+        <li><a href="#">Mercedes-Benz</a></li>
+        <li><a href="#">Range Rover</a></li>
+        <li><a href="#">BMW</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-contact">
+        <li><span class="ci">📍</span>Alger Centre, Algérie</li>
+        <li><span class="ci">📞</span>+213 658 00 43 71</li>
+        <li><span class="ci">✉️</span>contact@la-location.dz</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>L&A Location</span>. Tous droits réservés.</p>
+    <p>Fait avec ❤️ en Algérie</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

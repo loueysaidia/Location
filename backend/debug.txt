@@ -1,0 +1,15 @@
+DIR: C:\xampp\htdocs\Location\backend/uploads/
+EXISTS: NO
+WRITABLE: NO
+FILES: Array
+(
+    [image_file] => Array
+        (
+            [name] => paris_midnight_blue_20260409_010525.png
+            [type] => image/png
+            [tmp_name] => C:\xampp\tmp\php6EB7.tmp
+            [error] => 0
+            [size] => 4455136
+        )
+
+)

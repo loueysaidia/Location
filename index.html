@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L&A Location — Location de Voitures de Luxe</title>
+  <meta name="description" content="L&A Location — Louez votre voiture de luxe facilement et rapidement. Porsche, Ferrari, Mercedes, Range Rover." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>" />
+</head>
+<body>
+
+<!-- ── Page Loader ── -->
+<div id="page-loader">
+  <div class="loader-logo">L<span>&</span>A Location</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ── Navigation ── -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">L&A</div>
+    <span>L<span>&</span>A</span> Location
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="cars.html">Voitures</a></li>
+    <li><a href="reservation.html">Réservation</a></li>
+    <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+  </ul>
+
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="nav-mobile">
+  <a href="index.html">Accueil</a>
+  <a href="cars.html">Voitures</a>
+  <a href="reservation.html">Réservation</a>
+  
+</div>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-slideshow">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=1600&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1600&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1600&q=85')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✦ Location Premium en Algérie</div>
+    <h1 class="hero-title">
+      Bienvenue chez<br>
+      <em>L&A Location</em>
+    </h1>
+    <p class="hero-sub">
+      Louez votre voiture de luxe facilement et rapidement.
+      Une flotte d'exception pour des expériences inoubliables.
+    </p>
+    <div class="hero-actions">
+      <a href="cars.html" class="btn btn-gold">🚘 Voir les voitures</a>
+      <a href="reservation.html" class="btn btn-outline">📅 Réserver maintenant</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">50+</div>
+      <div class="hero-stat-label">Véhicules</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">1200+</div>
+      <div class="hero-stat-label">Clients satisfaits</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">5★</div>
+      <div class="hero-stat-label">Note moyenne</div>
+    </div>
+  </div>
+
+  <div class="hero-dots">
+    <div class="hero-dot active"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURES STRIP
+     ============================================================ -->
+<section class="features-strip">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">🛡️</div>
+      <div class="feature-text">
+        <strong>Assurance Incluse</strong>
+        <span>Couverture complète tous risques</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-text">
+        <strong>Réservation Rapide</strong>
+        <span>Confirmée en quelques minutes</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔑</div>
+      <div class="feature-text">
+        <strong>Livraison à domicile</strong>
+        <span>Partout à Alger & environs</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📞</div>
+      <div class="feature-text">
+        <strong>Support 24/7</strong>
+        <span>Assistance permanente</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED CARS (preview)
+     ============================================================ -->
+<section class="section cars-section">
+  <div class="cars-header">
+    <div>
+      <div class="section-label">Notre Flotte</div>
+      <h2 class="section-title">Véhicules <em style="font-style:italic;color:var(--gold)">d'Exception</em></h2>
+      <p class="section-sub">Découvrez notre sélection de voitures de luxe, entretenues avec soin pour votre confort total.</p>
+    </div>
+    <a href="cars.html" class="btn btn-outline">Voir tout →</a>
+  </div>
+
+  <div class="cars-grid" id="home-cars-grid">
+    <!-- Cars injected by JS -->
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="testimonials-section">
+  <div class="section-label">Témoignages</div>
+  <h2 class="section-title">Ce que disent <em style="font-style:italic;color:var(--gold)">nos clients</em></h2>
+  <div class="gold-line"></div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Service impeccable, voiture livrée à l'heure avec un état parfait. J'ai loué une Mercedes Classe S et l'expérience était royale. Je recommande vivement !"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">KA</div>
+        <div class="author-info">
+          <strong>Karim Aissaoui</strong>
+          <span>Alger, DZ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"La Porsche Cayenne était sublime. Prix très raisonnable pour la qualité du véhicule. L'équipe est professionnelle et toujours disponible. Parfait !"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SB</div>
+        <div class="author-info">
+          <strong>Samia Belkadi</strong>
+          <span>Oran, DZ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Réservation simple et rapide, voiture propre et en excellent état. Le Range Rover était parfait pour notre voyage. Merci à toute l'équipe L&A !"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">YM</div>
+        <div class="author-info">
+          <strong>Yacine Mansouri</strong>
+          <span>Constantine, DZ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA SECTION
+     ============================================================ -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="section-label" style="justify-content:center">Prêt à partir ?</div>
+  <h2 class="section-title">Réservez votre voiture de rêve <em style="color:var(--gold);font-style:italic">aujourd'hui</em></h2>
+  <p class="section-sub">Disponible 7j/7, notre flotte vous attend. Réservez en ligne en moins de 2 minutes.</p>
+  <div class="cta-actions" style="margin-top:2.5rem">
+    <a href="reservation.html" class="btn btn-gold">📅 Réserver maintenant</a>
+    <a href="cars.html" class="btn btn-outline">🚗 Voir la flotte</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:.5rem">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:.85rem">L&A</div>
+        <span>L<span>&</span>A</span> Location
+      </div>
+      <p>Votre partenaire de confiance pour la location de voitures de luxe en Algérie. Qualité, élégance et service irréprochable.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">🐦</a>
+        <a href="#" class="social-btn">▶️</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="cars.html">Nos Voitures</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Marques</h4>
+      <ul>
+        <li><a href="cars.html">Porsche</a></li>
+        <li><a href="cars.html">Ferrari</a></li>
+        <li><a href="cars.html">Mercedes-Benz</a></li>
+        <li><a href="cars.html">Range Rover</a></li>
+        <li><a href="cars.html">BMW</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-contact">
+        <li><span class="ci">📍</span>Guelma, Algérie</li>
+        <li><span class="ci">📞</span>+213 658004371</li>
+        <li><span class="ci">✉️</span>contact@la-location.dz</li>
+        <li><span class="ci">🕐</span>Lun–Sam : 08h–20h</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <span>L&A Location</span>. Tous droits réservés.</p>
+    <p>Fait avec ❤️ en Algérie</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

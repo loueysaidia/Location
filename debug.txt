@@ -1,0 +1,16 @@
+DIR: C:/xampp/htdocs/location/uploads/
+EXISTS: YES
+WRITABLE: YES
+FILES: Array
+(
+    [image_file] => Array
+        (
+            [name] => photo_2026-05-02_11-04-39.jpg
+            [full_path] => photo_2026-05-02_11-04-39.jpg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp\tmp\php1D6D.tmp
+            [error] => 0
+            [size] => 101581
+        )
+
+)

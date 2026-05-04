@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réservation — L&A Location</title>
+  <meta name="description" content="Réservez votre voiture de luxe en ligne facilement et rapidement avec L&A Location." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>" />
+</head>
+<body>
+
+<!-- ── Page Loader ── -->
+<div id="page-loader">
+  <div class="loader-logo">L<span>&</span>A Location</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ── Navigation ── -->
+<nav class="navbar scrolled">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">L&A</div>
+    <span>L<span>&</span>A</span> Location
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="cars.html">Voitures</a></li>
+    <li><a href="reservation.html" class="active">Réservation</a></li>
+    
+    <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-mobile">
+  <a href="index.html">Accueil</a>
+  <a href="cars.html">Voitures</a>
+  <a href="reservation.html">Réservation</a>
+  
+</div>
+
+<!-- ── Main ── -->
+<main class="reservation-section">
+
+  <!-- Page Hero -->
+  <div class="page-hero" style="padding-bottom:2rem">
+    <div class="section-label">Étape Finale</div>
+    <h1 class="section-title">Réserver votre <em style="color:var(--gold);font-style:italic">voiture</em></h1>
+    <p class="section-sub">Remplissez le formulaire ci-dessous et nous confirmerons votre réservation dans les plus brefs délais.</p>
+  </div>
+
+  <!-- Content -->
+  <div class="reservation-wrapper">
+
+    <!-- Left: Info -->
+    <div class="reservation-info">
+      <div class="section-label">Comment ça marche</div>
+      <h2 class="section-title" style="font-size:1.9rem">Processus simple<br>en <em style="color:var(--gold);font-style:italic">3 étapes</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">Nous avons simplifié le processus de réservation pour vous offrir la meilleure expérience possible.</p>
+
+      <div class="info-steps">
+        <div class="info-step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Choisissez votre véhicule</strong>
+            <p>Sélectionnez la voiture de vos rêves dans notre flotte d'exception.</p>
+          </div>
+        </div>
+        <div class="info-step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Remplissez le formulaire</strong>
+            <p>Indiquez vos coordonnées et les dates souhaitées pour votre location.</p>
+          </div>
+        </div>
+        <div class="info-step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Confirmation & Livraison</strong>
+            <p>Notre équipe vous contacte pour confirmer et organiser la livraison.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra info -->
+      <div style="margin-top:3rem;padding:1.5rem;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(10px)">
+        <h4 style="font-family:var(--font-display);color:var(--gold);margin-bottom:1rem;font-size:1rem">📋 Documents requis</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem">
+          <li style="font-size:.87rem;color:var(--white-dim);display:flex;gap:.5rem"><span style="color:var(--gold)">✓</span> Permis de conduire valide</li>
+          <li style="font-size:.87rem;color:var(--white-dim);display:flex;gap:.5rem"><span style="color:var(--gold)">✓</span> Carte nationale d'identité</li>
+          <li style="font-size:.87rem;color:var(--white-dim);display:flex;gap:.5rem"><span style="color:var(--gold)">✓</span> Justificatif de domicile</li>
+          <li style="font-size:.87rem;color:var(--white-dim);display:flex;gap:.5rem"><span style="color:var(--gold)">✓</span> Caution (selon le véhicule)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div>
+      <div class="form-card">
+        <h2>📅 Formulaire de Réservation</h2>
+        <p>Tous les champs marqués * sont obligatoires.</p>
+
+        <form id="reservation-form" novalidate>
+          <div class="form-group">
+            <label for="client-name">Nom complet *</label>
+            <input type="text" id="client-name" name="client_name" class="form-control"
+                   placeholder="Votre nom et prénom" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Numéro de téléphone *</label>
+            <input type="tel" id="phone" name="phone" class="form-control"
+                   placeholder="+213 5XX XX XX XX" required>
+          </div>
+
+          <div class="form-group">
+            <label for="car-select">Voiture choisie *</label>
+            <select id="car-select" name="car_id" class="form-control" required>
+              <option value="">— Chargement... —</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="start-date">Date de début *</label>
+              <input type="date" id="start-date" name="start_date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="end-date">Date de fin *</label>
+              <input type="date" id="end-date" name="end_date" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Notes supplémentaires</label>
+            <textarea id="notes" name="notes" class="form-control"
+                      rows="3" placeholder="Adresse de livraison, demandes spéciales..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold form-submit">
+            🔑 Confirmer la réservation
+          </button>
+
+          <div class="alert-success" id="alert-success">
+            ✅ Réservation envoyée avec succès ! Nous vous contactons sous 24h.
+          </div>
+          <div class="alert-error" id="alert-error">
+            ❌ Une erreur est survenue. Veuillez réessayer.
+          </div>
+        </form>
+      </div>
+
+      <!-- Contact card -->
+      <div style="margin-top:1.5rem;padding:1.5rem;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(10px);text-align:center">
+          <p style="font-size:.82rem;color:var(--white-dim);margin-bottom:.5rem">Des questions ? Contactez-nous directement</p>
+          <a href="tel:+213580004371" style="color:var(--gold);font-weight:600;font-size:1.1rem">📞 +213 X XX XX XX XX</a>
+        </div>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:.5rem">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:.85rem">L&A</div>
+        <span>L<span>&</span>A</span> Location
+      </div>
+      <p>Votre partenaire de confiance pour la location de voitures de luxe en Algérie.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="cars.html">Nos Voitures</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-contact">
+        <li><span class="ci">📍</span>Guelma, Algérie</li>
+        <li><span class="ci">📞</span>+213 658004371</li>
+        <li><span class="ci">✉️</span>contact@la-location.dz</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horaires</h4>
+      <ul class="footer-contact">
+        <li><span class="ci">🕐</span>Lun – Ven : 08h–20h</li>
+        <li><span class="ci">🕐</span>Samedi : 09h–18h</li>
+        <li><span class="ci">🕐</span>Dimanche : Fermé</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>L&A Location</span>. Tous droits réservés.</p>
+    <p>Fait avec ❤️ en Algérie</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

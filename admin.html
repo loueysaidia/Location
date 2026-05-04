@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administration — L&A Location</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+</head>
+<body>
+
+<!-- ── Page Loader ── -->
+<div id="page-loader">
+  <div class="loader-logo">L<span>&</span>A Location</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<div class="admin-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <div class="logo">
+        <div class="logo-icon" style="width:30px;height:30px;font-size:.8rem">L&A</div>
+        <span style="font-size:1.1rem">L<span>&</span>A</span>
+      </div>
+      <div style="font-size:.7rem;color:var(--white-dim);margin-top:.3rem;letter-spacing:.1em;text-transform:uppercase">Administration</div>
+    </div>
+
+    <nav class="admin-nav">
+      <div class="admin-nav-link active" data-section="sec-dashboard">
+        <span class="nav-icon">📊</span> Tableau de bord
+      </div>
+      <div class="admin-nav-link" data-section="sec-reservations">
+        <span class="nav-icon">📅</span> Réservations
+      </div>
+      <div class="admin-nav-link" data-section="sec-cars">
+        <span class="nav-icon">🚗</span> Gérer les voitures
+      </div>
+      <div class="admin-nav-link" data-section="sec-add-car">
+        <span class="nav-icon">➕</span> Ajouter une voiture
+      </div>
+    </nav>
+
+    <div style="padding:1.5rem 2rem;border-top:1px solid var(--border)">
+      <a href="index.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">
+        ← Retour au site
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="admin-main">
+
+    <!-- Mobile Nav (top bar) -->
+    <div style="display:none;margin-bottom:1.5rem;gap:.5rem;flex-wrap:wrap" id="mobile-admin-nav">
+      <button class="filter-btn active" onclick="switchSection('sec-dashboard',this)">📊 Dashboard</button>
+      <button class="filter-btn" onclick="switchSection('sec-reservations',this)">📅 Réservations</button>
+      <button class="filter-btn" onclick="switchSection('sec-cars',this)">🚗 Voitures</button>
+      <button class="filter-btn" onclick="switchSection('sec-add-car',this)">➕ Ajouter</button>
+      <a href="index.html" class="filter-btn">← Site</a>
+    </div>
+
+    <!-- ── SECTION: Dashboard ── -->
+    <div class="admin-section active" id="sec-dashboard">
+      <div class="admin-topbar">
+        <div>
+          <h1>Tableau de bord</h1>
+          <p>Bienvenue dans l'espace d'administration de L&A Location</p>
+        </div>
+        <div style="font-size:.82rem;color:var(--white-dim)">
+          📅 <span id="current-date"></span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon gold">🚗</div>
+          <div class="stat-info">
+            <strong id="stat-total-cars" data-target="0">0</strong>
+            <span>Total Voitures</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div class="stat-info">
+            <strong id="stat-available" data-target="0">0</strong>
+            <span>Disponibles</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">🔴</div>
+          <div class="stat-info">
+            <strong id="stat-rented" data-target="0">0</strong>
+            <span>Louées</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">📅</div>
+          <div class="stat-info">
+            <strong id="stat-reservations" data-target="0">0</strong>
+            <span>Réservations</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent reservations preview -->
+      <div class="admin-panel">
+        <div class="admin-panel-header">
+          <h3>📅 Dernières réservations</h3>
+          <button class="btn btn-outline btn-sm" onclick="document.querySelector('[data-section=sec-reservations]').click()">
+            Voir tout →
+          </button>
+        </div>
+        <div class="admin-panel-body">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Client</th>
+                  <th>Voiture</th>
+                  <th>Début</th>
+                  <th>Fin</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="reservations-tbody">
+                <tr><td colspan="6" style="text-align:center;color:var(--white-dim);padding:2rem">Chargement...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: Reservations ── -->
+    <div class="admin-section" id="sec-reservations">
+      <div class="admin-topbar">
+        <div>
+          <h1>Réservations</h1>
+          <p>Liste complète de toutes les réservations</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="loadReservationsTable()">🔄 Actualiser</button>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-panel-header">
+          <h3>📋 Toutes les réservations</h3>
+        </div>
+        <div class="admin-panel-body">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Client</th>
+                  <th>Voiture</th>
+                  <th>Date début</th>
+                  <th>Date fin</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="reservations-tbody">
+                <tr><td colspan="6" style="text-align:center;color:var(--white-dim);padding:2rem">Chargement...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: Manage Cars ── -->
+    <div class="admin-section" id="sec-cars">
+      <div class="admin-topbar">
+        <div>
+          <h1>Gérer les voitures</h1>
+          <p>Modifier et supprimer les véhicules de la flotte</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="loadCarsTable()">🔄 Actualiser</button>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-panel-header">
+          <h3>🚗 Flotte complète</h3>
+        </div>
+        <div class="admin-panel-body">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Marque</th>
+                  <th>Modèle</th>
+                  <th>Prix/Jour</th>
+                  <th>Carburant / Boîte</th>
+                  <th>Disponibilité</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="cars-manage-tbody">
+                <tr><td colspan="6" style="text-align:center;color:var(--white-dim);padding:2rem">Chargement...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: Add Car ── -->
+    <div class="admin-section" id="sec-add-car">
+      <div class="admin-topbar">
+        <div>
+          <h1>Ajouter une voiture</h1>
+          <p>Ajouter un nouveau véhicule à la flotte</p>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-panel-header">
+          <h3>🚗 Nouveau véhicule</h3>
+        </div>
+        <div class="admin-panel-body">
+<form id="add-car-form" novalidate enctype="multipart/form-data">
+            <div class="admin-form-grid">
+
+              <div class="form-group">
+                <label>Marque *</label>
+                <input type="text" name="brand" class="form-control" placeholder="ex: Porsche" required>
+              </div>
+
+              <div class="form-group">
+                <label>Modèle *</label>
+                <input type="text" name="name" class="form-control" placeholder="ex: 911 Carrera" required>
+              </div>
+
+              <div class="form-group">
+                <label>Année</label>
+                <input type="number" name="year" class="form-control" placeholder="ex: 2024" min="2000" max="2030" value="2024">
+              </div>
+
+              <div class="form-group">
+                <label>Prix par jour (DA) *</label>
+                <input type="number" name="price_per_day" class="form-control" placeholder="ex: 35000" min="1" required>
+              </div>
+
+              <div class="form-group">
+                <label>Carburant *</label>
+                <select name="fuel" class="form-control" required>
+                  <option value="">— Choisir —</option>
+                  <option value="Essence">Essence</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Hybride">Hybride</option>
+                  <option value="Électrique">Électrique</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Transmission *</label>
+                <select name="transmission" class="form-control" required>
+                  <option value="">— Choisir —</option>
+                  <option value="Automatique">Automatique</option>
+                  <option value="Manuelle">Manuelle</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Disponibilité</label>
+                <select name="available" class="form-control">
+                  <option value="1">Disponible</option>
+                  <option value="0">Non disponible</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Couleur</label>
+                <input type="text" name="color" class="form-control" placeholder="ex: Noir Métallisé">
+              </div>
+
+              <div class="form-group full">
+                <label>Photo du véhicule</label>
+                <div class="file-upload-area" id="upload-area">
+                  <input type="file" name="image_file" id="image_file"
+                         accept="image/*" style="display:none">
+                 <div class="file-upload-preview" id="upload-preview">
+  <div class="upload-text">
+    <button type="button" class="btn btn-gold btn-sm" onclick="document.getElementById('image_file').click()">
+      📷 Choisir une photo
+    </button>
+    <span style="display:block;margin-top:.5rem;font-size:.76rem;color:var(--white-dim)">JPG, PNG, WEBP — max 5 MB</span>
+  </div>
+</div>
+                  <img id="preview-img" src="" alt="Aperçu"
+                       style="display:none;width:100%;height:180px;object-fit:cover;border-radius:8px">
+                  <button type="button" id="change-photo-btn"
+                          style="display:none;margin-top:.6rem"
+                          class="btn btn-outline btn-sm">🔄 Changer la photo</button>
+                </div>
+                <small style="font-size:.75rem;color:var(--white-dim);margin-top:.4rem;display:block">
+                  Laissez vide pour utiliser une image par défaut.
+                </small>
+              </div>
+
+            </div>
+
+            <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+              <button type="submit" class="btn btn-gold">➕ Ajouter la voiture</button>
+              <button type="reset" class="btn btn-outline">🗑 Réinitialiser</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  /* ── Date ── */
+  const el = document.getElementById('current-date');
+  if (el) {
+    el.textContent = new Date().toLocaleDateString('fr-FR', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+  }
+
+  /* ── Mobile nav ── */
+  function checkMobile() {
+    const mobileNav = document.getElementById('mobile-admin-nav');
+    if (mobileNav) mobileNav.style.display = window.innerWidth <= 1100 ? 'flex' : 'none';
+  }
+  window.addEventListener('resize', checkMobile);
+  checkMobile();
+
+  /* ── Section switcher (mobile) ── */
+  function switchSection(sectionId, btn) {
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    document.getElementById(sectionId)?.classList.add('active');
+    document.querySelectorAll('#mobile-admin-nav .filter-btn').forEach(b => b.classList.remove('active'));
+    btn?.classList.add('active');
+    if (sectionId === 'sec-dashboard' || sectionId === 'sec-reservations') loadReservationsTable();
+    if (sectionId === 'sec-cars') loadCarsTable();
+    if (sectionId === 'sec-dashboard') loadStats();
+  }
+
+  /* ── File Upload Logic ── */
+  function resetUploadArea() {
+    const previewImg    = document.getElementById('preview-img');
+    const uploadPreview = document.getElementById('upload-preview');
+    const changeBtn     = document.getElementById('change-photo-btn');
+    if (!previewImg) return;
+    previewImg.src           = '';
+    previewImg.style.display = 'none';
+    uploadPreview.style.display = 'flex';
+    changeBtn.style.display     = 'none';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const uploadArea    = document.getElementById('upload-area');
+    const fileInput     = document.getElementById('image_file');
+    const previewImg    = document.getElementById('preview-img');
+    const uploadPreview = document.getElementById('upload-preview');
+    const changeBtn     = document.getElementById('change-photo-btn');
+
+    if (!uploadArea || !fileInput) return;
+
+    /* Click zone → open picker */
+    uploadArea.addEventListener('click', (e) => {
+      if (changeBtn && (e.target === changeBtn || changeBtn.contains(e.target))) return;
+      fileInput.click();
+    });
+
+    changeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    /* File chosen → preview */
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showAdminAlert('❌ Image trop lourde (max 5 MB).', 'error');
+        fileInput.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        previewImg.src           = ev.target.result;
+        previewImg.style.display = 'block';
+        uploadPreview.style.display = 'none';
+        changeBtn.style.display     = 'inline-flex';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* Reset preview when form resets */
+    document.getElementById('add-car-form')?.addEventListener('reset', () => {
+      setTimeout(resetUploadArea, 0);
+    });
+
+    /* Drag & Drop */
+    uploadArea.addEventListener('dragover',  (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+    uploadArea.addEventListener('dragleave', ()  => uploadArea.classList.remove('dragover'));
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fileInput.files = dt.files;
+        fileInput.dispatchEvent(new Event('change'));
+      }
+    });
+  });
+</script>
+</body>
+</html>
